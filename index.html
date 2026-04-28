@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jannat Restaurant — Authentic South Indian Kitchen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#C0392B;--red-dark:#922B21;--red-light:#FADBD8;
+  --yellow:#F4D03F;--yellow-dark:#D4AC0D;
+  --cream:#FDF6EC;--dark:#1A1008;--gray:#6B6B6B;
+  --wa:#25D366;--wa-dark:#1DA851;
+  --card:#fff;--border:#F0EBE3;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#f5f0e8}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:3px}
+
+/* ─── NAV ─── */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 6%;height:70px;display:flex;align-items:center;justify-content:space-between;transition:all .3s;background:transparent}
+#navbar.scrolled{background:rgba(26,16,8,.96);backdrop-filter:blur(12px);box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:26px;color:var(--yellow);cursor:pointer;line-height:1}
+.nav-logo span{display:block;font-family:'Outfit',sans-serif;font-size:10px;letter-spacing:3px;color:#aaa;font-weight:400;margin-top:2px}
+.nav-links{display:flex;gap:30px;list-style:none}
+.nav-links a{color:#ddd;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.5px;transition:color .2s;cursor:pointer}
+.nav-links a:hover{color:var(--yellow)}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.nav-order-btn{background:var(--red);color:#fff;border:none;padding:10px 20px;border-radius:30px;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.nav-order-btn:hover{background:var(--red-dark);transform:translateY(-1px)}
+.cart-bubble{position:relative;background:var(--yellow);border:none;width:40px;height:40px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:transform .2s}
+.cart-bubble:hover{transform:scale(1.1)}
+.cart-badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:10px;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;display:none}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:#fff;border-radius:2px;transition:all .3s}
+.mob-menu{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(26,16,8,.98);backdrop-filter:blur(12px);z-index:999;flex-direction:column;padding:20px 6%;gap:2px;border-top:1px solid rgba(255,255,255,.08)}
+.mob-menu.open{display:flex}
+.mob-menu a{color:#ccc;text-decoration:none;font-size:15px;font-weight:500;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06);cursor:pointer}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:#1A1008}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=1400&auto=format&fit=crop') center/cover;opacity:.2;transform:scale(1.05);animation:heroZoom 12s ease-in-out infinite alternate}
+@keyframes heroZoom{from{transform:scale(1.05)}to{transform:scale(1.12)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,16,8,.92) 0%,rgba(26,16,8,.75) 50%,rgba(192,57,43,.15) 100%)}
+.hero-content{position:relative;z-index:1;padding:0 6%;max-width:720px;padding-top:80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(244,211,63,.1);border:1px solid rgba(244,211,63,.25);color:var(--yellow);padding:8px 18px;border-radius:30px;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:28px;animation:fadeUp .8s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(46px,7vw,88px);color:#fff;line-height:1.02;margin-bottom:22px;animation:fadeUp .8s .15s ease both}
+.hero h1 em{color:var(--yellow);font-style:italic}
+.hero h1 strong{color:var(--red);font-style:normal}
+.hero-desc{color:#bbb;font-size:17px;line-height:1.75;margin-bottom:36px;max-width:500px;font-weight:300;animation:fadeUp .8s .3s ease both}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .45s ease both}
+.btn-primary{background:var(--red);color:#fff;border:none;padding:15px 32px;border-radius:30px;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 24px rgba(192,57,43,.4)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25);padding:15px 32px;border-radius:30px;font-family:'Outfit',sans-serif;font-weight:600;font-size:15px;cursor:pointer;transition:all .25s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn-ghost:hover{border-color:rgba(255,255,255,.7);background:rgba(255,255,255,.06)}
+.hero-stats{display:flex;gap:0;margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,255,255,.1);animation:fadeUp .8s .6s ease both}
+.hero-stat{flex:1;padding-right:30px;border-right:1px solid rgba(255,255,255,.1)}
+.hero-stat:last-child{border-right:none;padding-right:0;padding-left:30px}
+.hero-stat:not(:first-child){padding-left:30px}
+.stat-n{font-family:'Playfair Display',serif;font-size:38px;color:var(--yellow);display:block;line-height:1}
+.stat-l{font-size:11px;color:#888;letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#666;font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(255,255,255,.3),transparent)}
+
+/* ─── SECTIONS ─── */
+section{padding:100px 6%}
+.sec-tag{font-size:11px;font-weight:600;color:var(--red);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;display:block}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,54px);color:var(--dark);line-height:1.08;margin-bottom:16px}
+.sec-sub{color:var(--gray);font-size:16px;line-height:1.75;font-weight:300}
+
+/* ─── ABOUT ─── */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:14px}
+.ab-img{border-radius:18px;overflow:hidden;position:relative}
+.ab-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ab-img:hover img{transform:scale(1.06)}
+.ab-img.span2{grid-column:span 2;border-radius:18px}
+.ab-img.tall{grid-row:span 2}
+.about-badge{position:absolute;bottom:14px;left:14px;background:rgba(26,16,8,.8);backdrop-filter:blur(6px);color:#fff;padding:8px 14px;border-radius:10px;font-size:11px;font-weight:600;letter-spacing:1px}
+.about-features{margin-top:32px;display:flex;flex-direction:column;gap:20px}
+.feat{display:flex;gap:16px;align-items:flex-start}
+.feat-icon{width:46px;height:46px;background:var(--red-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.feat-title{font-size:15px;font-weight:600;margin-bottom:4px;color:var(--dark)}
+.feat-desc{font-size:13px;color:var(--gray);line-height:1.6}
+
+/* ─── MENU ─── */
+.menu-sec{background:var(--cream)}
+.menu-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:36px}
+.menu-search{padding:10px 18px;border:1.5px solid var(--border);border-radius:30px;font-size:13px;background:#fff;color:var(--dark);outline:none;font-family:'Outfit',sans-serif;width:220px;transition:border-color .2s}
+.menu-search:focus{border-color:var(--red)}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.cat-tab{padding:9px 20px;border-radius:30px;border:1.5px solid var(--border);background:#fff;font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;cursor:pointer;color:#666;transition:all .2s;letter-spacing:.3px}
+.cat-tab.active{background:var(--red);color:#fff;border-color:var(--red)}
+.cat-tab:hover:not(.active){border-color:var(--red);color:var(--red)}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.item-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border);transition:all .25s;cursor:default;position:relative}
+.item-card:hover{transform:translateY(-4px);box-shadow:0 12px 36px rgba(0,0,0,.1);border-color:#e0d4c4}
+.item-img-wrap{height:140px;overflow:hidden;position:relative}
+.item-img{width:100%;height:100%;object-fit:cover;transition:transform .5s;display:block}
+.item-card:hover .item-img{transform:scale(1.08)}
+.item-cat-badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:3px 9px;border-radius:10px;letter-spacing:1px;text-transform:uppercase}
+.item-body{padding:14px}
+.item-name{font-size:13px;font-weight:600;color:var(--dark);margin-bottom:8px;line-height:1.35}
+.item-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.item-price{font-size:16px;font-weight:700;color:var(--red);font-family:'Playfair Display',serif}
+.qty-ctrl{display:flex;align-items:center;gap:6px}
+.qty-btn{width:28px;height:28px;border-radius:50%;border:none;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;font-family:'Outfit',sans-serif}
+.qty-btn.minus{background:#f5f0e8;color:#555}
+.qty-btn.plus{background:var(--red);color:#fff}
+.qty-btn:hover.plus{background:var(--red-dark)}
+.qty-num{font-size:14px;font-weight:700;min-width:20px;text-align:center;color:var(--dark)}
+.add-btn{background:var(--red);color:#fff;border:none;padding:7px 16px;border-radius:16px;font-size:11px;font-weight:700;cursor:pointer;transition:background .15s;font-family:'Outfit',sans-serif;letter-spacing:.3px}
+.add-btn:hover{background:var(--red-dark)}
+.sec-label{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#aaa;margin:24px 0 12px;grid-column:1/-1;padding-left:2px}
+
+/* ─── SPECIALS ─── */
+.specials{background:#1A1008}
+.specials .sec-tag{color:var(--yellow)}
+.specials .sec-title{color:#fff}
+.specials .sec-sub{color:#999}
+.specials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:46px}
+.spec-card{background:#231608;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.06);transition:transform .25s}
+.spec-card:hover{transform:translateY(-5px)}
+.spec-img{height:200px;overflow:hidden;position:relative}
+.spec-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.spec-card:hover .spec-img img{transform:scale(1.08)}
+.spec-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,16,8,.8) 0%,transparent 60%)}
+.spec-day-pill{position:absolute;top:14px;right:14px;background:var(--yellow);color:#1A1008;font-size:10px;font-weight:700;padding:5px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase}
+.spec-body{padding:20px}
+.spec-name{font-family:'Playfair Display',serif;font-size:21px;color:#fff;margin-bottom:8px;line-height:1.2}
+.spec-desc{font-size:13px;color:#888;line-height:1.65;font-weight:300}
+
+/* ─── HOURS ─── */
+.hours-sec{background:#fff}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.hours-table{width:100%;border-collapse:collapse;margin-top:36px}
+.hours-table tr{border-bottom:1px solid var(--border)}
+.hours-table td{padding:15px 0;font-size:15px;font-weight:400}
+.hours-table td:first-child{color:var(--gray)}
+.hours-table td:last-child{font-weight:600;text-align:right;color:var(--dark)}
+.hours-table tr.open-row td{color:var(--red);font-weight:600}
+.services{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.svc-pill{background:var(--red-light);color:var(--red-dark);padding:9px 20px;border-radius:30px;font-size:13px;font-weight:600}
+.contact-box{background:var(--cream);border-radius:22px;padding:32px;border:1px solid var(--border)}
+.contact-box h3{font-family:'Playfair Display',serif;font-size:26px;color:var(--dark);margin-bottom:6px}
+.contact-box p{font-size:13px;color:var(--gray);margin-bottom:26px}
+.contact-items{display:flex;flex-direction:column;gap:20px}
+.c-item{display:flex;gap:14px;align-items:flex-start}
+.c-icon{width:44px;height:44px;background:var(--red);border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0}
+.c-label{font-size:10px;font-weight:700;color:var(--gray);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.c-val{font-size:14px;font-weight:500;color:var(--dark);line-height:1.55}
+.c-val a{color:var(--red);text-decoration:none;font-weight:600}
+.map-btn{display:inline-flex;align-items:center;gap:8px;margin-top:24px;background:var(--red);color:#fff;padding:12px 24px;border-radius:30px;font-family:'Outfit',sans-serif;font-weight:600;font-size:13px;text-decoration:none;transition:all .2s}
+.map-btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+
+/* ─── TESTIMONIALS ─── */
+.testi-sec{background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;margin-top:48px}
+.testi-card{background:#fff;border-radius:20px;padding:26px;border:1px solid var(--border);transition:transform .25s,box-shadow .25s}
+.testi-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(0,0,0,.07)}
+.testi-stars{color:var(--yellow);font-size:17px;margin-bottom:14px;letter-spacing:2px}
+.testi-text{font-size:14px;color:#444;line-height:1.75;font-style:italic;margin-bottom:20px;font-weight:300}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0}
+.testi-name{font-weight:600;font-size:14px;color:var(--dark)}
+.testi-loc{font-size:11px;color:var(--gray);margin-top:1px}
+
+/* ─── CART DRAWER ─── */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1998;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(4px)}
+.cart-overlay.open{opacity:1;pointer-events:all}
+.cart-drawer{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;background:#fff;z-index:1999;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;box-shadow:-8px 0 40px rgba(0,0,0,.15)}
+.cart-drawer.open{transform:translateX(0)}
+.drawer-header{padding:22px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.drawer-title{font-family:'Playfair Display',serif;font-size:22px;color:var(--dark)}
+.drawer-count{font-size:12px;color:var(--gray);margin-top:2px;font-weight:400}
+.drawer-close{width:36px;height:36px;border-radius:50%;border:none;background:#f5f0e8;color:#555;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.drawer-close:hover{background:#e8e0d4}
+.drawer-items{flex:1;overflow-y:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px}
+.drawer-empty{text-align:center;color:#ccc;padding:40px 0;font-size:14px;line-height:2}
+.drawer-empty span{font-size:40px;display:block;margin-bottom:12px}
+.ci{display:flex;gap:12px;align-items:center;background:#fafaf8;border-radius:14px;padding:12px;border:1px solid var(--border)}
+.ci-img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0;background:#f0ebe3}
+.ci-info{flex:1;min-width:0}
+.ci-name{font-size:13px;font-weight:600;color:var(--dark);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ci-price{font-size:12px;color:var(--red);font-weight:600;margin-top:3px}
+.ci-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ci-btn{width:26px;height:26px;border-radius:50%;border:none;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Outfit',sans-serif;transition:all .15s}
+.ci-btn.m{background:#f0ebe3;color:#555}
+.ci-btn.p{background:var(--red);color:#fff}
+.ci-btn.p:hover{background:var(--red-dark)}
+.ci-qty{font-size:13px;font-weight:700;min-width:18px;text-align:center;color:var(--dark)}
+.ci-rm{background:none;border:none;color:#ccc;font-size:20px;cursor:pointer;padding:0 3px;line-height:1;flex-shrink:0;transition:color .2s}
+.ci-rm:hover{color:var(--red)}
+.drawer-summary{padding:16px 22px;border-top:1px solid var(--border);background:#fafaf8}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;color:#888;margin-bottom:6px}
+.sum-total{display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:var(--dark);margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.cust-form{padding:16px 22px;border-top:1px solid var(--border)}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.fl{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#aaa;margin-bottom:5px;display:block}
+.fi{width:100%;padding:10px 13px;border:1.5px solid var(--border);border-radius:12px;font-size:13px;color:var(--dark);background:#fff;outline:none;font-family:'Outfit',sans-serif;transition:border-color .2s}
+.fi:focus{border-color:var(--red)}
+.otype-row{display:flex;gap:8px;margin-bottom:10px}
+.otype{flex:1;padding:8px;border:1.5px solid var(--border);border-radius:12px;background:#fff;font-size:11px;font-weight:700;cursor:pointer;color:#666;text-align:center;font-family:'Outfit',sans-serif;transition:all .2s}
+.otype.active{border-color:var(--red);color:var(--red);background:var(--red-light)}
+.wa-btn{width:100%;padding:15px;background:var(--wa);color:#fff;border:none;border-radius:14px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;transition:background .2s;font-family:'Outfit',sans-serif}
+.wa-btn:hover:not(:disabled){background:var(--wa-dark)}
+.wa-btn:disabled{background:#ccc;cursor:not-allowed;opacity:.7}
+
+/* ─── FOOTER ─── */
+footer{background:#0E0906;color:#888;padding:60px 6% 30px}
+.footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:50px}
+.f-logo{font-family:'Playfair Display',serif;font-size:32px;color:var(--yellow);margin-bottom:10px}
+.f-desc{font-size:13px;color:#666;line-height:1.75;max-width:280px;font-weight:300}
+.f-col h4{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#555;margin-bottom:18px}
+.f-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-col ul li a{color:#777;text-decoration:none;font-size:13px;transition:color .2s;cursor:pointer}
+.f-col ul li a:hover{color:var(--yellow)}
+.footer-divider{height:1px;background:rgba(255,255,255,.06);margin-bottom:24px}
+.footer-copy{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#444;flex-wrap:wrap;gap:10px}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:12px 24px;border-radius:30px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all .3s;z-index:9999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .nav-links,.nav-order-btn{display:none}
+  .hamburger{display:flex}
+  .about-grid,.hours-grid,.footer-inner{grid-template-columns:1fr;gap:40px}
+  .about-imgs{grid-template-rows:180px 180px}
+  .hero-stats{flex-wrap:wrap;gap:24px}
+  .hero-stat{border-right:none;padding:0}
+  .hero-stat:not(:first-child){padding:0}
+  section{padding:70px 5%}
+}
+@media(max-width:600px){
+  .items-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .cart-drawer{width:100vw}
+  .hero h1{font-size:40px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="scrollTo(0,0)">Jannat<span>South Indian Kitchen</span></div>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSec('about')">About</a></li>
+    <li><a onclick="scrollToSec('menu')">Menu</a></li>
+    <li><a onclick="scrollToSec('specials')">Specials</a></li>
+    <li><a onclick="scrollToSec('hours')">Visit Us</a></li>
+    <li><a onclick="scrollToSec('testimonials')">Reviews</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="cart-bubble" onclick="toggleCart()" title="View Cart">🛒<span class="cart-badge" id="cartBadge">0</span></button>
+    <button class="nav-order-btn" onclick="toggleCart()">Order Now</button>
+    <button class="hamburger" onclick="document.querySelector('.mob-menu').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mob-menu">
+  <a onclick="scrollToSec('about');closeMob()">About</a>
+  <a onclick="scrollToSec('menu');closeMob()">Menu</a>
+  <a onclick="scrollToSec('specials');closeMob()">Specials</a>
+  <a onclick="scrollToSec('hours');closeMob()">Visit Us</a>
+  <a onclick="scrollToSec('testimonials');closeMob()">Reviews</a>
+  <a onclick="toggleCart();closeMob()">🛒 View Cart</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🌿 Authentic South Indian Flavors</div>
+    <h1>More Than<br>Just a Meal,<br>It's <em>Jannat</em></h1>
+    <p class="hero-desc">Experience the rich heritage of South Indian cuisine — crafted with the freshest ingredients, ancient recipes, and a passion for unforgettable flavors.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToSec('menu')">Explore Our Menu →</button>
+      <button class="btn-ghost" onclick="scrollToSec('hours')">📍 Find Us</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="stat-n">100+</span><span class="stat-l">Menu Items</span></div>
+      <div class="hero-stat"><span class="stat-n">11AM</span><span class="stat-l">Opens Daily</span></div>
+      <div class="hero-stat"><span class="stat-n">11PM</span><span class="stat-l">Last Order</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-imgs">
+      <div class="ab-img tall">
+        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop" alt="South Indian Feast">
+        <div class="about-badge">🍽️ Authentic Recipes</div>
+      </div>
+      <div class="ab-img">
+        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=400&auto=format&fit=crop" alt="Dosa">
+      </div>
+      <div class="ab-img">
+        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop" alt="Biryani">
+      </div>
+    </div>
+    <div>
+      <span class="sec-tag">Our Story</span>
+      <h2 class="sec-title">We Cook<br>Organic & Fresh</h2>
+      <p class="sec-sub">At Jannat, every dish is a celebration of South India's culinary soul. From crispy dosas to aromatic biryanis, we bring time-honoured recipes to your table with love and authenticity.</p>
+      <div class="about-features">
+        <div class="feat"><div class="feat-icon">🌿</div><div><div class="feat-title">Fresh Ingredients Daily</div><div class="feat-desc">We source the finest spices and seasonal produce every morning for maximum flavour and nutrition.</div></div></div>
+        <div class="feat"><div class="feat-icon">🍳</div><div><div class="feat-title">Authentic Recipes</div><div class="feat-desc">Traditional South Indian cooking techniques passed through generations with care and precision.</div></div></div>
+        <div class="feat"><div class="feat-icon">❤️</div><div><div class="feat-title">Made with Love</div><div class="feat-desc">Every plate is crafted with care to give you a truly memorable, heartwarming dining experience.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-top">
+    <div>
+      <span class="sec-tag">What We Serve</span>
+      <h2 class="sec-title" style="margin-bottom:0">Our Menu</h2>
+      <p class="sec-sub" style="margin-top:10px">Diversity on a plate — every bite, a new delight.</p>
+    </div>
+    <input class="menu-search" type="text" id="menuSearch" placeholder="Search dishes..." oninput="filterMenu()">
+  </div>
+  <div class="cat-tabs" id="catTabs"></div>
+  <div class="items-grid" id="itemsGrid"></div>
+</section>
+
+<!-- SPECIALS -->
+<section class="specials" id="specials">
+  <span class="sec-tag">Chef's Picks</span>
+  <h2 class="sec-title">Weekly Delights</h2>
+  <p class="sec-sub">Rotating specials crafted to celebrate every day of the week.</p>
+  <div class="specials-grid">
+    <div class="spec-card">
+      <div class="spec-img">
+        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600&auto=format&fit=crop" alt="Dosa Feast">
+        <div class="spec-overlay"></div>
+        <div class="spec-day-pill">Monday</div>
+      </div>
+      <div class="spec-body">
+        <div class="spec-name">Masala Dosa Feast</div>
+        <div class="spec-desc">Crispy golden dosa with spiced potato filling, fresh sambar & three signature chutneys.</div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-img">
+        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&auto=format&fit=crop" alt="Biryani Wednesday">
+        <div class="spec-overlay"></div>
+        <div class="spec-day-pill">Wednesday</div>
+      </div>
+      <div class="spec-body">
+        <div class="spec-name">Biryani Wednesday</div>
+        <div class="spec-desc">Fragrant basmati biryani loaded with aromatic spices — veg, chicken or mutton options.</div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-img">
+        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&auto=format&fit=crop" alt="Paneer Special">
+        <div class="spec-overlay"></div>
+        <div class="spec-day-pill">Friday</div>
+      </div>
+      <div class="spec-body">
+        <div class="spec-name">Paneer Friday Special</div>
+        <div class="spec-desc">Our signature Panneer Butter Masala with Garlic Naan & a complimentary dessert.</div>
+      </div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-img">
+        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?w=600&auto=format&fit=crop" alt="Weekend Thali">
+        <div class="spec-overlay"></div>
+        <div class="spec-day-pill">Weekend</div>
+      </div>
+      <div class="spec-body">
+        <div class="spec-name">Grand Weekend Thali</div>
+        <div class="spec-desc">A royal spread of rice, gravies, breads, papad, pickle & sweet — a true South Indian feast.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS & CONTACT -->
+<section class="hours-sec" id="hours">
+  <div class="hours-grid">
+    <div>
+      <span class="sec-tag">Visit Us</span>
+      <h2 class="sec-title">Opening Hours</h2>
+      <p class="sec-sub">We're open all week — come hungry, leave happy!</p>
+      <table class="hours-table">
+        <tr class="open-row"><td>Monday – Sunday</td><td>11:00 AM – 11:00 PM</td></tr>
+        <tr><td>Breakfast</td><td>11:00 AM – 1:00 PM</td></tr>
+        <tr><td>Lunch</td><td>1:00 PM – 4:00 PM</td></tr>
+        <tr><td>Dinner</td><td>7:00 PM – 11:00 PM</td></tr>
+      </table>
+      <div class="services">
+        <span class="svc-pill">🍽️ Dine-in</span>
+        <span class="svc-pill">📦 Takeaway</span>
+        <span class="svc-pill">📲 WhatsApp Order</span>
+      </div>
+    </div>
+    <div class="contact-box">
+      <h3>Find Jannat</h3>
+      <p>Easy to reach — right on NH near Madagadipet.</p>
+      <div class="contact-items">
+        <div class="c-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-val">Tollgate, 83/2A, NH, Near Madagadipet,<br>Karaimedu, Gangrampalaiyam,<br>Tamil Nadu 605108</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-val"><a href="tel:09042777353">090427 77353</a></div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">🕐</div>
+          <div>
+            <div class="c-label">Hours</div>
+            <div class="c-val">Mon – Sun: 11:00 AM – 11:00 PM</div>
+          </div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon">💬</div>
+          <div>
+            <div class="c-label">WhatsApp Orders</div>
+            <div class="c-val"><a href="https://wa.me/917339097144">+91 73390 97144</a></div>
+          </div>
+        </div>
+      </div>
+      <a class="map-btn" href="https://maps.google.com/?q=Tollgate+83/2A+NH+Madagadipet+Gangrampalaiyam+Tamil+Nadu+605108" target="_blank">📍 Get Directions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-sec" id="testimonials">
+  <div style="text-align:center">
+    <span class="sec-tag" style="display:block;text-align:center">What People Say</span>
+    <h2 class="sec-title" style="text-align:center">Guest Reviews</h2>
+    <p class="sec-sub" style="max-width:480px;margin:0 auto">Real words from our happy guests — we're proud of every smile we serve.</p>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The food at Jannat is absolutely divine! The biryani and paneer butter masala are my absolute favourites. The ambiance is warm and welcoming — feels just like home."</p>
+      <div class="testi-author"><div class="testi-av">RK</div><div><div class="testi-name">Ravi Kumar</div><div class="testi-loc">Villupuram</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Best South Indian restaurant in the area! The dosas are crispy perfection and the sambar is just like home. Great value for money. Will definitely keep coming back."</p>
+      <div class="testi-author"><div class="testi-av">PM</div><div><div class="testi-name">Priya Meenakshi</div><div class="testi-loc">Pondicherry</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Excellent food, great service and very reasonable prices. The mushroom fried rice and paneer noodles are outstanding. Ordered on WhatsApp — super easy and fast!"</p>
+      <div class="testi-author"><div class="testi-av">AJ</div><div><div class="testi-name">Arjun Jayaraman</div><div class="testi-loc">Cuddalore</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Took my family here on a Sunday — the Weekend Thali was a complete feast! The kids loved the noodles and we loved the dal makhani. A true gem near Pondicherry highway."</p>
+      <div class="testi-author"><div class="testi-av">SK</div><div><div class="testi-name">Sathish Kumar</div><div class="testi-loc">Madagadipet</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The Schezwan fried rice and paneer tikka are to die for! We ordered takeaway — the packaging was neat and food arrived hot. Highly recommend Jannat for any occasion."</p>
+      <div class="testi-author"><div class="testi-av">NR</div><div><div class="testi-name">Nithya Ramesh</div><div class="testi-loc">Tindivanam</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Jannat is our family's go-to restaurant every weekend. The staff is friendly, the place is clean, and the food is consistently delicious every single visit. Love this place!"</p>
+      <div class="testi-author"><div class="testi-av">MV</div><div><div class="testi-name">Manoj Venkat</div><div class="testi-loc">Villupuram</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="f-logo">Jannat</div>
+      <p class="f-desc">South Indian Kitchen — Authentic flavours, fresh ingredients, and memories made at every meal. Serving with love since day one.</p>
+    </div>
+    <div class="f-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="scrollTo(0,0)">Home</a></li>
+        <li><a onclick="scrollToSec('about')">About Us</a></li>
+        <li><a onclick="scrollToSec('menu')">Menu</a></li>
+        <li><a onclick="scrollToSec('specials')">Weekly Specials</a></li>
+        <li><a onclick="scrollToSec('testimonials')">Reviews</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:09042777353">📞 090427 77353</a></li>
+        <li><a href="https://wa.me/917339097144">💬 WhatsApp Order</a></li>
+        <li><a href="https://maps.google.com/?q=Tollgate+83/2A+Madagadipet+Tamil+Nadu" target="_blank">📍 Get Directions</a></li>
+        <li><a>🕐 11 AM – 11 PM Daily</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-copy">
+    <span>© 2025 Jannat Restaurant. All rights reserved.</span>
+    <span>Gangrampalaiyam, Tamil Nadu 605108</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="drawer-header">
+    <div><div class="drawer-title">Your Order</div><div class="drawer-count" id="drawerCount">0 items</div></div>
+    <button class="drawer-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <div class="drawer-empty"><span>🍽️</span>Cart is empty.<br>Browse our menu and add<br>your favourite dishes!</div>
+  </div>
+  <div class="drawer-summary" id="drawerSummary" style="display:none">
+    <div class="sum-row"><span>Subtotal</span><span id="sumSub">₹0</span></div>
+    <div class="sum-total"><span>Total</span><span id="sumTotal">₹0</span></div>
+  </div>
+  <div class="cust-form">
+    <div class="form-row2">
+      <div><label class="fl">Your Name *</label><input class="fi" id="custName" placeholder="Full name" type="text"></div>
+      <div><label class="fl">Phone *</label><input class="fi" id="custPhone" placeholder="10 digits" type="tel"></div>
+    </div>
+    <label class="fl">Order Type</label>
+    <div class="otype-row">
+      <button class="otype active" onclick="setOtype('Dine-in',this)">🍽️ Dine-in</button>
+      <button class="otype" onclick="setOtype('Takeaway',this)">📦 Takeaway</button>
+    </div>
+    <label class="fl">Table No. / Special Request</label>
+    <input class="fi" id="custNote" placeholder="Table number or any special request..." type="text">
+    <button class="wa-btn" id="waBtn" onclick="orderWA()" disabled>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Order on WhatsApp
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WA_NUM = '917339097144';
+
+const IMG = {
+  "Veg Fried Rice":"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&auto=format&fit=crop",
+  "Gobi Fried Rice":"https://images.unsplash.com/photo-1645696301019-35adcc18cff9?w=400&auto=format&fit=crop",
+  "Mushroom Fried Rice":"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+  "Panneer Fried Rice":"https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&auto=format&fit=crop",
+  "Mix Veg Fried Rice":"https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&auto=format&fit=crop",
+  "Steam Rice":"https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400&auto=format&fit=crop",
+  "Ghee Rice":"https://images.unsplash.com/photo-1645696301019-35adcc18cff9?w=400&auto=format&fit=crop",
+  "Jeera Rice":"https://images.unsplash.com/photo-1516684732162-798a0062be99?w=400&auto=format&fit=crop",
+  "Schezwan Veg Fried Rice":"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&auto=format&fit=crop",
+  "Schezwan Gobi Fried Rice":"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&auto=format&fit=crop",
+  "Schezwan Mushroom Fried Rice":"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&auto=format&fit=crop",
+  "Schezwan Panneer Fried Rice":"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&auto=format&fit=crop",
+  "Schezwan Mix Veg Fried Rice":"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&auto=format&fit=crop",
+  "Dal Fry":"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop",
+  "Dal Tadka":"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop",
+  "Dal Makhani":"https://images.unsplash.com/photo-1626132647523-66c9e5a8b4f5?w=400&auto=format&fit=crop",
+  "Gobi Masala":"https://images.unsplash.com/photo-1645696301019-35adcc18cff9?w=400&auto=format&fit=crop",
+  "Aloo Matar":"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop",
+  "Panneer Matar":"https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&auto=format&fit=crop",
+  "Panneer Butter Masala":"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop",
+  "Kadal Panneer":"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop",
+  "Mushroom Do Payaza":"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+  "Panneer Do Payaza":"https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&auto=format&fit=crop",
+  "Mushroom Masala":"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+  "Mushroom Pepper Masala":"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+  "Kadai Vegetables":"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop",
+  "Kadai Mushroom":"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+  "Veg Kolhapuri":"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop",
+  "Malai Kofta":"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop",
+  "Navaratna Kurma":"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop",
+  "Chenna Masala":"https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=400&auto=format&fit=crop",
+  "Chilly Mushroom Gravy":"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+  "Chilly Paneer Gravy":"https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&auto=format&fit=crop",
+  "Paneer Manchuriyan Gravy":"https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?w=400&auto=format&fit=crop",
+  "Mushroom Manchuriyan Gravy":"https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?w=400&auto=format&fit=crop",
+  "Veg Manchuriyan Gravy":"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop",
+  "Panneer Lababdar":"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop",
+  "Mini Panneer Butter Masala":"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop",
+  "Veg Dilkush":"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop",
+  "Palak Panneer":"https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&auto=format&fit=crop",
+  "Panneer Kulchan Masala":"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&auto=format&fit=crop",
+  "Chilly Gobi Gravy":"https://images.unsplash.com/photo-1645696301019-35adcc18cff9?w=400&auto=format&fit=crop",
+  "Veg Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Gobi Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Mushroom Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Panneer Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Mix Veg Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Schezwan Veg Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Gobi Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Mushroom Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Panneer Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Mix Veg Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "American Veg Chopsy":"https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&auto=format&fit=crop",
+  "Chicken Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Egg Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Mutton Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Prawn Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Fish Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Mix Non Veg Noodles":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400&auto=format&fit=crop",
+  "Schezwan Chicken Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Egg Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Mutton Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Prawn Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan Fish Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Schezwan NV Noodles":"https://images.unsplash.com/photo-1555126634-323283e090fa?w=400&auto=format&fit=crop",
+  "Chinese NV Chopsy":"https://images.unsplash.com/photo-1563245372-f21724e3856d?w=400&auto=format&fit=crop",
+  "Panneer Tikka":"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&auto=format&fit=crop",
+  "Veg Seekh Kebab":"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&auto=format&fit=crop",
+  "Mushroom Tikka":"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&auto=format&fit=crop",
+  "Hariyali Paneer Tikka":"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&auto=format&fit=crop",
+  "Panneer Malai Tikka":"https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&auto=format&fit=crop",
+  "Fish Tikka":"https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&auto=format&fit=crop",
+  "Fish Tandoori (3pc)":"https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=400&auto=format&fit=crop",
+  "Chicken Tikka Naan":"https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&auto=format&fit=crop",
+  "Naan":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Romali Roti":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Butter Naan":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Aloo Parotta":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Garlic Naan":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Cheese Naan":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Kashmiri Naan":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Karak Roti":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Kulcha":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Phulka":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Butter Kulcha":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Chilly Parotta":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Masala Kulcha":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Butter Phulka":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Rotti":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Nool Parotta":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Butter Rotti":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Bread Omlette":"https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&auto=format&fit=crop",
+  "Tandoori Parotta":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop",
+  "Masala Sandwich":"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=400&auto=format&fit=crop",
+  "Methi Rotti":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=400&auto=format&fit=crop"
+};
+
+const DEFAULT_IMG = "https://images.unsplash.com/photo-1567337710282-00832b415979?w=400&auto=format&fit=crop";
+
+const MENU = {
+  "Veg Rice":[
+    {n:"Veg Fried Rice",p:130},{n:"Gobi Fried Rice",p:155},{n:"Mushroom Fried Rice",p:160},
+    {n:"Panneer Fried Rice",p:175},{n:"Mix Veg Fried Rice",p:175},{n:"Steam Rice",p:90},
+    {n:"Ghee Rice",p:140},{n:"Jeera Rice",p:130},{n:"Schezwan Veg Fried Rice",p:150},
+    {n:"Schezwan Gobi Fried Rice",p:165},{n:"Schezwan Mushroom Fried Rice",p:175},
+    {n:"Schezwan Panneer Fried Rice",p:185},{n:"Schezwan Mix Veg Fried Rice",p:185}
+  ],
+  "Veg Gravy":[
+    {n:"Dal Fry",p:165},{n:"Dal Tadka",p:175},{n:"Dal Makhani",p:230},{n:"Gobi Masala",p:155},
+    {n:"Aloo Matar",p:155},{n:"Panneer Matar",p:195},{n:"Panneer Butter Masala",p:210},
+    {n:"Kadal Panneer",p:210},{n:"Mushroom Do Payaza",p:195},{n:"Panneer Do Payaza",p:210},
+    {n:"Mushroom Masala",p:185},{n:"Mushroom Pepper Masala",p:195},{n:"Kadai Vegetables",p:185},
+    {n:"Kadai Mushroom",p:195},{n:"Veg Kolhapuri",p:175},{n:"Malai Kofta",p:250},
+    {n:"Navaratna Kurma",p:250},{n:"Chenna Masala",p:150},{n:"Chilly Mushroom Gravy",p:210},
+    {n:"Chilly Paneer Gravy",p:220},{n:"Paneer Manchuriyan Gravy",p:220},
+    {n:"Mushroom Manchuriyan Gravy",p:210},{n:"Veg Manchuriyan Gravy",p:200},
+    {n:"Panneer Lababdar",p:260},{n:"Mini Panneer Butter Masala",p:120},
+    {n:"Veg Dilkush",p:220},{n:"Palak Panneer",p:185},{n:"Panneer Kulchan Masala",p:250},
+    {n:"Chilly Gobi Gravy",p:210}
+  ],
+  "Noodles":[
+    {n:"Veg Noodles",p:130},{n:"Gobi Noodles",p:150},{n:"Mushroom Noodles",p:160},
+    {n:"Panneer Noodles",p:175},{n:"Mix Veg Noodles",p:175},{n:"Schezwan Veg Noodles",p:150},
+    {n:"Schezwan Gobi Noodles",p:165},{n:"Schezwan Mushroom Noodles",p:175},
+    {n:"Schezwan Panneer Noodles",p:185},{n:"Schezwan Mix Veg Noodles",p:185},
+    {n:"American Veg Chopsy",p:200},{n:"Chicken Noodles",p:165},{n:"Egg Noodles",p:140},
+    {n:"Mutton Noodles",p:270},{n:"Prawn Noodles",p:250},{n:"Fish Noodles",p:250},
+    {n:"Mix Non Veg Noodles",p:265},{n:"Schezwan Chicken Noodles",p:185},
+    {n:"Schezwan Egg Noodles",p:165},{n:"Schezwan Mutton Noodles",p:285},
+    {n:"Schezwan Prawn Noodles",p:265},{n:"Schezwan Fish Noodles",p:270},
+    {n:"Schezwan NV Noodles",p:285},{n:"Chinese NV Chopsy",p:270}
+  ],
+  "Tandoori & Starters":[
+    {n:"Panneer Tikka",p:230},{n:"Veg Seekh Kebab",p:180},{n:"Mushroom Tikka",p:190},
+    {n:"Hariyali Paneer Tikka",p:230},{n:"Panneer Malai Tikka",p:240},
+    {n:"Fish Tikka",p:300},{n:"Fish Tandoori (3pc)",p:250},{n:"Chicken Tikka Naan",p:110}
+  ],
+  "Tandoori Bread":[
+    {n:"Naan",p:50},{n:"Romali Roti",p:70},{n:"Butter Naan",p:55},{n:"Aloo Parotta",p:60},
+    {n:"Garlic Naan",p:60},{n:"Cheese Naan",p:90},{n:"Kashmiri Naan",p:100},{n:"Karak Roti",p:45},
+    {n:"Kulcha",p:60},{n:"Phulka",p:60},{n:"Butter Kulcha",p:65},{n:"Chilly Parotta",p:120},
+    {n:"Masala Kulcha",p:65},{n:"Butter Phulka",p:35},{n:"Rotti",p:45},{n:"Nool Parotta",p:60},
+    {n:"Butter Rotti",p:50},{n:"Bread Omlette",p:60},{n:"Tandoori Parotta",p:55},
+    {n:"Masala Sandwich",p:100},{n:"Methi Rotti",p:55}
+  ]
+};
+
+let cart = {};
+let activeCat = 'All';
+let searchQ = '';
+let orderType = 'Dine-in';
+let cartOpen = false;
+
+// NAVBAR SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+function scrollToSec(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function closeMob() {
+  document.querySelector('.mob-menu').classList.remove('open');
+}
+
+// CART TOGGLE
+function toggleCart() {
+  cartOpen = !cartOpen;
+  document.getElementById('cartDrawer').classList.toggle('open', cartOpen);
+  document.getElementById('cartOverlay').classList.toggle('open', cartOpen);
+  document.body.style.overflow = cartOpen ? 'hidden' : '';
+}
+
+function setOtype(t, btn) {
+  orderType = t;
+  document.querySelectorAll('.otype').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+// BUILD TABS
+function buildTabs() {
+  const el = document.getElementById('catTabs');
+  ['All', ...Object.keys(MENU)].forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'cat-tab' + (i === 0 ? ' active' : '');
+    b.textContent = c;
+    b.onclick = () => {
+      activeCat = c;
+      document.querySelectorAll('.cat-tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      renderMenu();
+    };
+    el.appendChild(b);
+  });
+}
+
+function filterMenu() {
+  searchQ = document.getElementById('menuSearch').value.toLowerCase();
+  renderMenu();
+}
+
+function renderMenu() {
+  const grid = document.getElementById('itemsGrid');
+  const cats = activeCat === 'All' ? Object.keys(MENU) : [activeCat];
+  let html = '';
+  cats.forEach(cat => {
+    const items = MENU[cat].filter(i => i.n.toLowerCase().includes(searchQ));
+    if (!items.length) return;
+    if (activeCat === 'All') html += `<div class="sec-label">${cat}</div>`;
+    items.forEach(item => {
+      const qty = cart[item.n] ? cart[item.n].qty : 0;
+      const img = IMG[item.n] || DEFAULT_IMG;
+      const safeN = item.n.replace(/'/g,"\\\'");
+      html += `<div class="item-card">
+        <div class="item-img-wrap">
+          <img class="item-img" src="${img}" alt="${item.n}" loading="lazy" onerror="this.src='${DEFAULT_IMG}'">
+          <div class="item-cat-badge">${cat}</div>
+        </div>
+        <div class="item-body">
+          <div class="item-name">${item.n}</div>
+          <div class="item-footer">
+            <div class="item-price">₹${item.p}</div>
+            <div class="qty-ctrl">
+              ${qty > 0
+                ? `<button class="qty-btn minus" onclick="chg('${safeN}','${cat}',${item.p},-1)">−</button>
+                   <span class="qty-num">${qty}</span>
+                   <button class="qty-btn plus" onclick="chg('${safeN}','${cat}',${item.p},1)">+</button>`
+                : `<button class="add-btn" onclick="chg('${safeN}','${cat}',${item.p},1)">Add +</button>`
+              }
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+  });
+  grid.innerHTML = html || '<div style="grid-column:1/-1;text-align:center;color:#bbb;padding:40px;font-size:14px">No dishes found 🔍</div>';
+}
+
+function chg(name, cat, price, delta) {
+  if (!cart[name]) cart[name] = { qty: 0, price, cat, img: IMG[name] || DEFAULT_IMG };
+  cart[name].qty += delta;
+  if (cart[name].qty <= 0) delete cart[name];
+  renderMenu();
+  renderCart();
+  updateBadge();
+  if (delta > 0) showToast('✅ ' + name + ' added!');
+}
+
+function updateBadge() {
+  const keys = Object.keys(cart);
+  const count = keys.reduce((s, k) => s + cart[k].qty, 0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent = count;
+  badge.style.display = count > 0 ? 'flex' : 'none';
+}
+
+function renderCart() {
+  const el = document.getElementById('drawerItems');
+  const keys = Object.keys(cart);
+  const total = keys.reduce((s, k) => s + cart[k].qty * cart[k].price, 0);
+  const count = keys.reduce((s, k) => s + cart[k].qty, 0);
+  document.getElementById('drawerCount').textContent = `${count} item${count !== 1 ? 's' : ''}`;
+  if (!keys.length) {
+    el.innerHTML = '<div class="drawer-empty"><span>🍽️</span>Cart is empty.<br>Browse our menu and add<br>your favourite dishes!</div>';
+    document.getElementById('drawerSummary').style.display = 'none';
+    document.getElementById('waBtn').disabled = true;
+    return;
+  }
+  el.innerHTML = keys.map(k => {
+    const safeK = k.replace(/'/g, "\\\'");
+    return `<div class="ci">
+      <img class="ci-img" src="${cart[k].img}" alt="${k}" onerror="this.src='${DEFAULT_IMG}'">
+      <div class="ci-info">
+        <div class="ci-name" title="${k}">${k}</div>
+        <div class="ci-price">₹${cart[k].qty * cart[k].price}</div>
+      </div>
+      <div class="ci-ctrl">
+        <button class="ci-btn m" onclick="chg('${safeK}','${cart[k].cat}',${cart[k].price},-1)">−</button>
+        <span class="ci-qty">${cart[k].qty}</span>
+        <button class="ci-btn p" onclick="chg('${safeK}','${cart[k].cat}',${cart[k].price},1)">+</button>
+      </div>
+      <button class="ci-rm" onclick="rmItem('${safeK}')" title="Remove">×</button>
+    </div>`;
+  }).join('');
+  document.getElementById('drawerSummary').style.display = 'block';
+  document.getElementById('sumSub').textContent = `₹${total}`;
+  document.getElementById('sumTotal').textContent = `₹${total}`;
+  document.getElementById('waBtn').disabled = false;
+}
+
+function rmItem(name) {
+  delete cart[name];
+  renderMenu();
+  renderCart();
+  updateBadge();
+}
+
+function orderWA() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const note = document.getElementById('custNote').value.trim();
+  if (!name) { showToast('⚠️ Please enter your name'); document.getElementById('custName').focus(); return; }
+  if (!phone || phone.length < 10) { showToast('⚠️ Enter a valid 10-digit phone'); document.getElementById('custPhone').focus(); return; }
+  const keys = Object.keys(cart);
+  if (!keys.length) { showToast('⚠️ Cart is empty!'); return; }
+  const total = keys.reduce((s, k) => s + cart[k].qty * cart[k].price, 0);
+  const lines = keys.map(k => `  • ${k} x${cart[k].qty} — ₹${cart[k].qty * cart[k].price}`).join('\n');
+  const now = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  const msg =
+`🍽️ *New Order — Jannat Restaurant*
+━━━━━━━━━━━━━━━━━━━━
+👤 *Name:* ${name}
+📞 *Phone:* ${phone}
+🛍️ *Order Type:* ${orderType}${note ? '\n📝 *Note:* ' + note : ''}
+🕐 *Time:* ${now}
+━━━━━━━━━━━━━━━━━━━━
+🧾 *Order Items:*
+${lines}
+━━━━━━━━━━━━━━━━━━━━
+💰 *Total Amount: ₹${total}*
+━━━━━━━━━━━━━━━━━━━━
+📍 *Restaurant:* Jannat, Tollgate, NH, Madagadipet, Tamil Nadu 605108
+📞 *Contact:* 090427 77353
+━━━━━━━━━━━━━━━━━━━━
+Thank you for ordering from Jannat! 🙏 We'll confirm your order shortly.`;
+  window.open(`https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+// INIT
+buildTabs();
+renderMenu();
+renderCart();
+</script>
+</body>
+</html>
